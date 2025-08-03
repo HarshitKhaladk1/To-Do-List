@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <style>
+        body {
+            background-color: #0d6efd;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .contain {
+            width: 400px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .input {
+            display: flex;
+            gap: 10px;
+        }
+        .input input {
+            flex: 1;
+            height: 35px;
+            border: 2px solid #0b5ed7;
+            border-radius: 5px;
+            padding: 5px;
+            font-size: 16px;
+        }
+        .input button {
+            height: 40px;
+            width: 80px;
+            background-color: #0b5ed7;
+            color: white;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .tasks {
+            margin-top: 20px;
+        }
+        .task {
+            background-color: #e3f2fd;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+        .task.completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .task button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="contain">
+        <h1>To Do List</h1>
+        <div class="input">
+            <input type="text" id="todo-input" placeholder="Enter a task">
+            <button id="submit">Add</button>
+        </div>
+        <div class="tasks" id="task-container"></div>
+    </div>
+    <script>
+        document.getElementById("submit").addEventListener("click", function() {
+            let input = document.getElementById("todo-input");
+            let taskText = input.value.trim();
+            if (taskText === "") return;
+            
+            let taskContainer = document.getElementById("task-container");
+            let taskDiv = document.createElement("div");
+            taskDiv.classList.add("task");
+            
+            let taskSpan = document.createElement("span");
+            taskSpan.textContent = taskText;
+            taskSpan.addEventListener("click", function() {
+                taskDiv.classList.toggle("completed");
+            });
+            
+            let deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.addEventListener("click", function() {
+                taskContainer.removeChild(taskDiv);
+            });
+            
+            taskDiv.appendChild(taskSpan);
+            taskDiv.appendChild(deleteButton);
+            taskContainer.appendChild(taskDiv);
+            
+            input.value = "";
+        });
+    </script>
+</body>
+</html>
